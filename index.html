@@ -384,19 +384,24 @@
     // 2. LOGIKA AUDIO / MUSIK BACKGROUND
     // -----------------------------------------------------------------
     const music = document.getElementById('bg-music');
-    const musicBtn = document.getElementById('music-btn');
-    let isPlaying = false;
+const musicBtn = document.getElementById('music-btn');
 
-    function toggleMusic() {
-      if (isPlaying) {
-        music.pause();
-        musicBtn.innerText = "🔇";
-      } else {
-        music.play();
-        musicBtn.innerText = "🎵";
-      }
-      isPlaying = !isPlaying;
+async function toggleMusic() {
+  if (!music || !musicBtn) return;
+
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.innerText = "🎵";
+    } catch (error) {
+      console.error("Gagal memutar musik:", error);
+      alert("Musik gagal diputar. Periksa file Music.mp3.");
     }
+  } else {
+    music.pause();
+    musicBtn.innerText = "🔇";
+  }
+}
 
 
     // -----------------------------------------------------------------
